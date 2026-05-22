@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriCast Crop Doctor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open side menu" aria-expanded="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">AG</span>
+          <div>
+            <strong data-i18n="brand">AgriCast Doctor</strong>
+            <small data-i18n="tagline">AI crop care dashboard</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-page="home"><span class="icon">⌂</span><span data-i18n="navHome">Dashboard</span></button>
+          <button class="nav-btn" data-page="doctor"><span class="icon">◎</span><span data-i18n="navDoctor">Crop Doctor</span></button>
+          <button class="nav-btn" data-page="chat"><span class="icon">?</span><span data-i18n="navChat">AI Assistant</span></button>
+          <button class="nav-btn" data-page="weather"><span class="icon">☼</span><span data-i18n="navWeather">Weather</span></button>
+          <button class="nav-btn" data-page="history"><span class="icon">≡</span><span data-i18n="navHistory">History</span></button>
+          <button class="nav-btn" data-page="profile"><span class="icon">◐</span><span data-i18n="navProfile">Profile</span></button>
+        </nav>
+
+        <div class="sidebar-actions">
+          <label class="compact-label">
+            <span data-i18n="language">Language</span>
+            <select id="languageSelect">
+              <option value="en">English</option>
+              <option value="te">తెలుగు</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </label>
+          <button id="themeBtn" class="ghost" type="button" data-i18n="theme">Dark mode</button>
+          <button id="logoutBtn" class="ghost hidden" type="button" data-i18n="logout">Logout</button>
+        </div>
+      </aside>
+
+      <main>
+        <section id="authView" class="auth-grid">
+          <div class="auth-hero">
+            <p class="eyebrow" data-i18n="authEyebrow">AI agriculture assistant</p>
+            <h1 data-i18n="authTitle">Diagnose crops, check weather, and plan farm care with confidence.</h1>
+            <p data-i18n="authCopy">A simple crop doctor for farmers with image analysis, local weather intelligence, advisory chat, and saved reports.</p>
+            <div class="hero-metrics">
+              <span><b>24/7</b><small data-i18n="metricHelp">Help</small></span>
+              <span><b>3</b><small data-i18n="metricLang">Languages</small></span>
+              <span><b>AI</b><small data-i18n="metricScan">Crop Scan</small></span>
+            </div>
+          </div>
+
+          <div class="panel auth-panel">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-auth-tab="login" type="button" data-i18n="login">Login</button>
+              <button class="tab" data-auth-tab="register" type="button" data-i18n="register">Register</button>
+            </div>
+
+            <form id="loginForm" class="stack">
+              <label><span data-i18n="username">Username</span><input name="username" autocomplete="username" required /></label>
+              <label><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+              <button class="primary" type="submit" data-i18n="login">Login</button>
+            </form>
+
+            <form id="registerForm" class="stack hidden">
+              <label><span data-i18n="fullName">Full name</span><input name="fullName" autocomplete="name" required /></label>
+              <label><span data-i18n="username">Username</span><input name="username" autocomplete="username" required /></label>
+              <label><span data-i18n="password">Password</span><input name="password" type="password" minlength="6" autocomplete="new-password" required /></label>
+              <label><span data-i18n="defaultLocation">Default location</span><input name="location" value="Hyderabad" required /></label>
+              <button class="primary" type="submit" data-i18n="createAccount">Create Account</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="dashboardView" class="dashboard hidden">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow" data-i18n="dashboard">Dashboard</p>
+              <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="topbar-actions">
+              <span id="userBadge" class="badge"></span>
+            </div>
+          </header>
+
+          <section id="homePage" class="page">
+            <div class="welcome-band">
+              <div>
+                <p class="eyebrow" data-i18n="welcomeBack">Welcome back</p>
+                <h2 id="welcomeTitle">Ready for today's crop check?</h2>
+                <p data-i18n="welcomeCopy">Upload a crop image, ask the assistant, and review weather-aware guidance before taking action.</p>
+              </div>
+              <button class="primary" type="button" data-jump="doctor" data-i18n="startScan">Start crop scan</button>
+            </div>
+
+            <div class="quick-grid">
+              <button class="quick-card" type="button" data-jump="doctor"><span class="quick-icon">◎</span><b data-i18n="uploadCropImage">Upload Crop Image</b><small data-i18n="uploadHint">Camera or gallery</small></button>
+              <button class="quick-card" type="button" data-jump="chat"><span class="quick-icon">?</span><b data-i18n="chatAssistant">AI Crop Chat Assistant</b><small data-i18n="chatHint">Ask in local language</small></button>
+              <button class="quick-card" type="button" data-jump="weather"><span class="quick-icon">☼</span><b data-i18n="weather">Weather</b><small data-i18n="weatherHint">Rain, heat, wind alerts</small></button>
+              <button class="quick-card" type="button" data-jump="history"><span class="quick-icon">≡</span><b data-i18n="recentHistory">Recent Analysis</b><small data-i18n="historyHint">Saved reports</small></button>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel weather-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="liveWeather">Live weather</p>
+                    <h2 id="homeWeatherTitle">Weather intelligence</h2>
+                  </div>
+                  <button class="secondary" type="button" data-jump="weather" data-i18n="viewAll">View all</button>
+                </div>
+                <div id="homeWeatherSummary" class="weather-mini loading-card"></div>
+              </section>
+
+              <section class="panel history-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="recentHistory">Recent Analysis History</p>
+                    <h2 data-i18n="savedReports">Saved reports</h2>
+                  </div>
+                </div>
+                <div id="recentHistory" class="history-list compact"></div>
+              </section>
+            </div>
+          </section>
+
+          <section id="doctorPage" class="page hidden">
+            <form id="cropForm" class="analysis-grid">
+              <div class="panel form-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="imageDetection">Image-based disease detection</p>
+                    <h2 data-i18n="scanCrop">Scan crop health</h2>
+                  </div>
+                </div>
+                <div class="warning-box" data-i18n="expertWarningLong">AI analysis has limitations. Please consult a local agricultural expert before applying major treatments.</div>
+
+                <label><span data-i18n="responseLanguage">Response language</span>
+                  <select name="language" id="doctorLanguage">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="hi">हिन्दी</option>
+                  </select>
+                </label>
+
+                <section class="soil-tool">
+                  <div class="section-head compact">
+                    <div>
+                      <p class="eyebrow">Soil recommendations</p>
+                      <h3>Soil type → crop suggestions</h3>
+                    </div>
+                  </div>
+                  <label><span data-i18n="soilType">Soil type</span>
+                    <select id="quickSoilType">
+                      <option value="">Choose soil type</option>
+                      <option>Loamy</option>
+                      <option>Clay</option>
+                      <option>Sandy</option>
+                      <option>Black cotton</option>
+                      <option>Red soil</option>
+                    </select>
+                  </label>
+                  <section id="soilRecommendation" class="soil-recommendation hidden" aria-live="polite"></section>
+                </section>
+
+                <label class="upload-zone" for="cropImage">
+                  <input id="cropImage" name="cropImage" type="file" accept="image/png,image/jpeg,image/webp" capture="environment" />
+                  <span class="upload-icon">◎</span>
+                  <b data-i18n="cameraGallery">Upload from camera or gallery</b>
+                  <small data-i18n="imageTypes">JPG, PNG, WEBP up to 8 MB, optimized before AI</small>
+                </label>
+                <div id="imagePreview" class="image-preview hidden"></div>
+
+                <details class="optional-details">
+                  <summary data-i18n="optionalDetails">Optional details for better accuracy</summary>
+                  <div class="optional-grid">
+                    <label><span data-i18n="cropName">Crop name</span><input name="cropName" placeholder="Tomato, paddy, cotton" /></label>
+                    <label><span data-i18n="location">Location</span><input name="location" placeholder="Village, district, state" /></label>
+                    <label><span data-i18n="soilType">Soil type</span>
+                      <select name="soilType">
+                        <option value="">Not sure</option>
+                        <option>Loamy</option>
+                        <option>Clay</option>
+                        <option>Sandy</option>
+                        <option>Black cotton</option>
+                        <option>Red soil</option>
+                      </select>
+                    </label>
+                    <label><span data-i18n="season">Season</span>
+                      <select name="season">
+                        <option value="">Not sure</option>
+                        <option>Kharif</option>
+                        <option>Rabi</option>
+                        <option>Zaid</option>
+                      </select>
+                    </label>
+                    <div class="two-col">
+                      <label><span>pH</span><input name="ph" type="number" step="0.1" placeholder="6.5" /></label>
+                      <label><span data-i18n="rainfall">Rainfall mm</span><input name="rainfall" type="number" placeholder="700" /></label>
+                    </div>
+                    <div class="three-col">
+                      <label><span>N</span><input name="nitrogen" type="number" placeholder="80" /></label>
+                      <label><span>P</span><input name="phosphorus" type="number" placeholder="40" /></label>
+                      <label><span>K</span><input name="potassium" type="number" placeholder="60" /></label>
+                    </div>
+                    <div class="two-col">
+                      <label><span data-i18n="temperature">Temp C</span><input name="temperature" type="number" step="0.1" placeholder="28" /></label>
+                      <label><span data-i18n="humidity">Humidity %</span><input name="humidity" type="number" placeholder="65" /></label>
+                    </div>
+                    <label><span data-i18n="farmSize">Farm size</span><input name="farmSize" placeholder="2 acres" /></label>
+                    <label><span data-i18n="farmerQuestion">Farmer question</span>
+                      <textarea name="advisoryQuestion" rows="4" placeholder="Leaves are turning yellow after rain. What should I check first?"></textarea>
+                    </label>
+                  </div>
+                </details>
+                <button class="primary wide" type="submit" data-i18n="analyzeCrop">Analyze crop</button>
+              </div>
+
+              <div class="panel result-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="aiRecommendation">AI recommendation</p>
+                    <h2 data-i18n="diagnosisReport">Diagnosis report</h2>
+                  </div>
+                </div>
+                <div class="expert-note" data-i18n="expertNote">AI predictions may not always be accurate. Verify serious symptoms and chemical treatments locally.</div>
+                <div id="cropResult" class="result-empty" data-i18n="submitScan">Submit field details, question, or image to generate advice.</div>
+              </div>
+            </form>
+          </section>
+
+          <section id="chatPage" class="page hidden">
+            <div class="chat-layout">
+              <section class="panel chat-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow" data-i18n="assistant">Assistant</p>
+                    <h2 data-i18n="askQuestion">Ask a farming question</h2>
+                  </div>
+                </div>
+                <div class="assistant-intro">
+                  <div>
+                    <span class="assistant-mark">AI</span>
+                    <h3>Field assistant</h3>
+                    <p>Ask about irrigation, pests, fertilizer, crop planning, or weather-safe spraying.</p>
+                  </div>
+                </div>
+                <div class="prompt-chips" aria-label="Quick assistant prompts">
+                  <button type="button" data-prompt="When should I irrigate this week?">Irrigation timing</button>
+                  <button type="button" data-prompt="My crop leaves are turning yellow after rain. What should I check first?">Yellow leaves</button>
+                  <button type="button" data-prompt="Is today safe for pesticide or foliar spray?">Spray safety</button>
+                  <button type="button" data-prompt="Suggest a fertilizer plan based on crop stage and soil condition.">Fertilizer plan</button>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                  <article class="chat-message assistant welcome">
+                    <b>How can I help your field today?</b>
+                    <p>Add crop and location for sharper weather-aware advice.</p>
+                  </article>
+                </div>
+                <form id="chatForm" class="chat-form">
+                  <div class="two-col">
+                    <label><span data-i18n="cropName">Crop name</span><input name="cropName" placeholder="Paddy" /></label>
+                    <label><span data-i18n="location">Location</span><input name="location" placeholder="Hyderabad" /></label>
+                  </div>
+                  <label><span data-i18n="yourQuestion">Your question</span><textarea name="message" rows="3" placeholder="When should I irrigate this week?"></textarea></label>
+                  <div class="chat-actions">
+                    <span id="chatContext" class="chat-context">Weather context is used when available.</span>
+                    <button class="primary" type="submit" data-i18n="sendQuestion">Send question</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section id="weatherPage" class="page hidden">
+            <div class="weather-controls panel">
+              <label><span data-i18n="weatherLocation">Weather location</span><input id="weatherLocation" value="Hyderabad" /></label>
+              <button id="useLocationBtn" class="secondary" type="button" data-i18n="useMyLocation">Use my location</button>
+              <button id="weatherBtn" class="primary" type="button" data-i18n="updateWeather">Update Weather</button>
+            </div>
+            <div id="weatherResult" class="weather-layout"></div>
+            <div id="weatherAdvice" class="advice-grid"></div>
+          </section>
+
+          <section id="historyPage" class="page hidden">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" data-i18n="history">History</p>
+                <h2 data-i18n="scanHistory">Scan history and saved reports</h2>
+              </div>
+              <button id="clearHistoryBtn" class="secondary" type="button" data-i18n="clearHistory">Clear history</button>
+            </div>
+            <div id="historySummary" class="history-summary"></div>
+            <div id="historyList" class="history-list"></div>
+          </section>
+
+          <section id="profilePage" class="page hidden">
+            <div class="panel profile-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="profile">Profile</p>
+                  <h2 data-i18n="farmerProfile">Farmer profile</h2>
+                </div>
+              </div>
+              <dl id="profileDetails"></dl>
+            </div>
+          </section>
+        </section>
+
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

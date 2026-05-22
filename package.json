@@ -1,0 +1,18 @@
+{
+  "name": "crop-weather-ai-app",
+  "version": "1.0.0",
+  "description": "Full-stack crop prediction and weather app with local authentication.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "crop",
+    "weather",
+    "gemini",
+    "agriculture"
+  ],
+  "author": "",
+  "license": "MIT"
+}
